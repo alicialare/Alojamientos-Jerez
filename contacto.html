@@ -3,48 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto - Alojamientos Jerez</title>
+    <title>Contacto y Reservas — JerezStay</title>
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
     <header>
-        <h1>Alojamientos Jerez de la Frontera</h1>
+        <a href="index.html" class="logo">Jerez<span>Stay</span></a>
         <nav>
             <a href="index.html">Inicio</a>
-            <a href="instalaciones.html">Galería y Datos</a>
-            <a href="contacto.html" class="activo">Contacto</a>
+            <a href="instalaciones.html">Alojamientos y Datos</a>
+            <a href="contacto.html" class="activo">Contacto y Reservas</a>
         </nav>
     </header>
 
     <main>
-        <h2>Contacto y Reservas</h2>
-        <p>¿Tienes alguna duda sobre nuestros alojamientos en Jerez? Rellena el formulario y te responderemos por correo electrónico.</p>
+        <div class="seccion-titulo">
+            <h2>Contacto y Solicitud de Reserva</h2>
+            <p>Envíanos tu consulta y recibirás confirmación directa en tu correo electrónico.</p>
+        </div>
 
-        <form action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="access_key" value="6f88041b-024e-4889-8a74-7fbb08813f3a">
-            <input type="hidden" name="subject" value="Nueva consulta desde la web de Alojamientos Jerez">
+        <div class="grid-contacto">
+            <div class="info-contacto">
+                <div>
+                    <h3>Información Turística</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 1.5rem;">Asesoramiento personalizado sobre hoteles y apartamentos en Jerez de la Frontera.</p>
 
-            <div>
-                <label for="nombre">Nombre:</label>
-                <input type="text" id="nombre" name="name" placeholder="Escribe tu nombre" required>
+                    <div class="dato-item">
+                        <strong>Ubicación:</strong><br>
+                        Centro Histórico, 11402 Jerez de la Frontera, Cádiz
+                    </div>
+                    <div class="dato-item">
+                        <strong>Horario de atención:</strong><br>
+                        Lunes a Domingo: 09:00 – 21:00 h
+                    </div>
+                    <div class="dato-item">
+                        <strong>Respuesta estimada:</strong><br>
+                        Menos de 2 horas vía correo electrónico
+                    </div>
+                </div>
+                <p style="font-size: 0.85rem; color: #94a3b8;">Formulario conectado mediante Web3Forms API.</p>
             </div>
 
-            <div>
-                <label for="email">Tu correo electrónico:</label>
-                <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
-            </div>
+            <form action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="6f88041b-024e-4889-8a74-7fbb08813f3a">
+                <input type="hidden" name="subject" value="Nueva solicitud de reserva - JerezStay">
 
-            <div>
-                <label for="mensaje">Mensaje o consulta:</label>
-                <textarea id="mensaje" name="message" rows="5" placeholder="Indica fechas o dudas sobre el alojamiento..." required></textarea>
-            </div>
+                <div class="fila-doble">
+                    <div>
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="name" placeholder="Ej. Carlos Mendoza" required>
+                    </div>
+                    <div>
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="carlos@ejemplo.com" required>
+                    </div>
+                </div>
 
-            <button type="submit">Enviar correo</button>
-        </form>
+                <div class="fila-doble">
+                    <div>
+                        <label for="alojamiento">Alojamiento de interés</label>
+                        <select id="alojamiento" name="alojamiento">
+                            <option value="Apartamentos Santa María 15">Apartamentos Santa María 15</option>
+                            <option value="Apartamento Bombonera">Apartamento Bombonera</option>
+                            <option value="Hipotels Sherry Park">Hipotels Sherry Park</option>
+                            <option value="Hotel Jerez AQ35">Hotel Jerez AQ35</option>
+                            <option value="Apartamento El Taranto">Apartamento El Taranto</option>
+                            <option value="Hotel RH Jerez Centro">Hotel RH Jerez Centro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="fecha">Fecha aproximada de entrada</label>
+                        <input type="date" id="fecha" name="fecha_entrada">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="mensaje">Comentarios o peticiones especiales</label>
+                    <textarea id="mensaje" name="message" rows="4" placeholder="Indica número de huéspedes, preferencia de parking o dudas..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-enviar">Enviar Solicitud por Correo</button>
+            </form>
+        </div>
     </main>
 
     <footer>
-        <p>&copy; 2026 Alojamientos Jerez - Proyecto Web</p>
+        <p>&copy; 2026 JerezStay — Proyecto Web de Información Turística y Alojamientos</p>
     </footer>
 </body>
 </html>
