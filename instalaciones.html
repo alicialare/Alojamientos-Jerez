@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alojamientos en Jerez - Galería y Datos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Alojamientos Jerez de la Frontera</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="instalaciones.html" class="activo">Galería y Datos</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Alojamientos Destacados (Datos extraídos con Web Scraper)</h2>
+        <div class="galeria">
+            <div class="tarjeta-foto">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/square600/301305977.webp?k=a7998b44217e5fded8404702c0370b9d4f02106d89b463a016df23399500c854&o=" alt="Hotel Jerez AQ35">
+                <p>Hotel Jerez AQ35 — 227 € (3 noches)</p>
+            </div>
+            <div class="tarjeta-foto">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/square600/769903524.webp?k=cd74aefd29d09cf2a0524d713f7749e40b63d100daa777bff3a00353ec1cb922&o=" alt="Bombonera">
+                <p>Apartamento Bombonera — 240 € (3 noches)</p>
+            </div>
+            <div class="tarjeta-foto">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/square600/469014189.webp?k=5a5d32ea980e70372f08304585f2c2010ca4c1d5d059933ad1ed33b3ae3ad432&o=" alt="Apartamentos Santa María 15">
+                <p>Apartamentos Santa María 15 — 227 € (3 noches)</p>
+            </div>
+        </div>
+
+        <h2>Comparativa en Vivo (Conectado a Google Sheets)</h2>
+        <p>Esta gráfica se actualiza automáticamente al modificar los datos extraídos en nuestra hoja de cálculo.</p>
+        <div class="contenedor-grafica">
+            <canvas id="miGrafica"></canvas>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Alojamientos Jerez - Proyecto Web</p>
+    </footer>
+
+    <script>
+        const urlGoogleSheets = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTnTAJkr_G8JThEtJmDt-fJe7qYGKlLUsLOe7s9YBJZdV-SeUEvdDK_mxDFPUd8h3MTvDHVsqNsl-E8/pub?gid=1195404271&single=true&output=csv';
+
+        fetch(urlGoogleSheets)
+            .then(respuesta => respuesta.text())
+            .then(textoCSV => {
+                const filas = textoCSV.trim().split('\n').slice(1);
+                const alojamientos = [];
+                const valores = [];
+
+                filas.forEach(fila => {
+                    const columnas = fila.split(',');
+                    if (columnas.length >= 2 && columnas[0].trim() !== '') {
+                        alojamientos.push(columnas[0].trim());
+                        valores.push(parseFloat(columnas[1].trim()));
+                    }
+                });
+
+                new Chart(document.getElementById('miGrafica'), {
+                    type: 'bar',
+                    data: {
+                        labels: alojamientos,
+                        datasets: [{
+                            label: 'Datos de Alojamientos (Jerez)',
+                            data: valores,
+                            backgroundColor: 'rgba(43, 108, 176, 0.75)',
+                            borderColor: '#1a365d',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+            })
+            .catch(error => console.error('Error al cargar la gráfica:', error));
+    </script>
+</body>
+</html>
