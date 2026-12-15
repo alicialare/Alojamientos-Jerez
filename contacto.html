@@ -17,12 +17,12 @@
     </header>
 
     <main>
-        <div class="seccion-titulo">
+        <div class="seccion-titulo animar">
             <h2>Contacto y Solicitud de Reserva</h2>
             <p>Envíanos tu consulta y recibirás confirmación directa en tu correo electrónico.</p>
         </div>
 
-        <div class="grid-contacto">
+        <div class="grid-contacto animar">
             <div class="info-contacto">
                 <div>
                     <h3>Información Turística</h3>
@@ -90,5 +90,14 @@
     <footer>
         <p>&copy; 2026 JerezStay — Proyecto Web de Información Turística y Alojamientos</p>
     </footer>
+
+    <script>
+        const observador = new IntersectionObserver((entradas) => {
+            entradas.forEach(entrada => {
+                if (entrada.isIntersecting) entrada.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animar').forEach(el => observador.observe(el));
+    </script>
 </body>
 </html>

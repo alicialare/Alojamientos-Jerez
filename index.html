@@ -3,36 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Costa Luz - Inicio</title>
+    <title>JerezStay — Alojamientos y Hoteles Boutique</title>
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
     <header>
-        <h1>Hotel Costa Luz</h1>
+        <a href="index.html" class="logo">Jerez<span>Stay</span></a>
         <nav>
             <a href="index.html" class="activo">Inicio</a>
-            <a href="instalaciones.html">Galería y Datos</a>
-            <a href="contacto.html">Contacto</a>
+            <a href="instalaciones.html">Alojamientos y Datos</a>
+            <a href="contacto.html">Contacto y Reservas</a>
         </nav>
     </header>
 
-    <main>
-        <h2>Bienvenido a tu refugio frente al mar</h2>
-        <p>Situado en primera línea de playa, el Hotel Costa Luz ofrece habitaciones exclusivas, piscina infinity y gastronomía mediterránea de autor.</p>
+    <section class="hero-video">
+        <video autoplay muted loop playsinline>
+            <source src="video/promo.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-contenido">
+            <span class="etiqueta-hero">Guía Turística Interactiva 2026</span>
+            <h1>Descubre la esencia de Jerez de la Frontera</h1>
+            <p>Selección exclusiva de hoteles boutique y apartamentos turísticos en el corazón histórico con comparativa de precios y valoraciones en tiempo real.</p>
+            <a href="instalaciones.html" class="btn-principal">Explorar Alojamientos</a>
+            <a href="contacto.html" class="btn-secundario">Reservar Estancia</a>
+        </div>
+        <div class="scroll-indicador">↓ Desliza para descubrir</div>
+    </section>
 
-        <h3>Recorrido virtual por nuestras instalaciones (Vídeo IA)</h3>
-        <div class="contenedor-video">
-            <video controls autoplay muted loop>
-                <source src="video/promo.mp4" type="video/mp4">
-                Tu navegador no soporta la reproducción de vídeo.
-            </video>
+    <section class="barra-stats animar">
+        <div class="stat-item">
+            <h3 class="contador" data-objetivo="14">0</h3>
+            <p>Alojamientos Analizados</p>
+        </div>
+        <div class="stat-item">
+            <h3>9,6 / 10</h3>
+            <p>Puntuación Máxima</p>
+        </div>
+        <div class="stat-item">
+            <h3 class="contador" data-objetivo="200">0</h3>
+            <p>Metros al Centro Histórico</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Datos Actualizados en Vivo</p>
+        </div>
+    </section>
+
+    <main>
+        <div class="seccion-titulo animar">
+            <h2>¿Por qué elegir JerezStay?</h2>
+            <p>Combinamos extracción de datos reales con una experiencia visual intuitiva para ayudarte a encontrar el alojamiento ideal.</p>
         </div>
 
-        <p>Consulta nuestra <a href="instalaciones.html">galería y estadísticas de ocupación</a> o <a href="contacto.html">envíanos tu consulta</a>.</p>
+        <div class="grid-ventajas">
+            <div class="card-ventaja animar">
+                <div class="icono-circulo">📍</div>
+                <h3>Ubicación Privilegiada</h3>
+                <p>Desde apartamentos a 200 metros del centro histórico hasta hoteles con jardines y piscina a pocos minutos del casco antiguo.</p>
+            </div>
+            <div class="card-ventaja animar">
+                <div class="icono-circulo">📊</div>
+                <h3>Datos en Tiempo Real</h3>
+                <p>Monitorizamos tarifas y puntuaciones reales mediante Web Scraping conectado directamente a nuestra gráfica en Google Sheets.</p>
+            </div>
+            <div class="card-ventaja animar">
+                <div class="icono-circulo">✉️</div>
+                <h3>Gestión Directa</h3>
+                <p>Envía tu consulta desde nuestra web y recibe confirmación inmediata por correo electrónico sin intermediarios.</p>
+            </div>
+        </div>
     </main>
 
     <footer>
-        <p>&copy; 2026 Hotel Costa Luz - Proyecto Web</p>
+        <p>&copy; 2026 JerezStay — Proyecto Web de Información Turística y Alojamientos</p>
     </footer>
+
+    <script>
+        const observador = new IntersectionObserver((entradas) => {
+            entradas.forEach(entrada => {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.animar').forEach(el => observador.observe(el));
+
+        document.querySelectorAll('.contador').forEach(contador => {
+            const objetivo = +contador.getAttribute('data-objetivo');
+            let actual = 0;
+            const incremento = Math.ceil(objetivo / 40);
+            const timer = setInterval(() => {
+                actual += incremento;
+                if (actual >= objetivo) {
+                    contador.textContent = '+' + objetivo;
+                    clearInterval(timer);
+                } else {
+                    contador.textContent = actual;
+                }
+            }, 35);
+        });
+    </script>
 </body>
 </html>
